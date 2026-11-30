@@ -2,4 +2,4 @@
 max-line-length = 100
 max-complexity = 10
 extend-ignore = E203
-exclude = .git,__pycache__,docs/coverage-report,.venv,build,dist
+exclude = .git,__pycache__,docs/coverage-report,.venv,.virtual,.virtual3,build,dist
