@@ -11,8 +11,14 @@ on:
       - '.github/workflows/03_roguelike.yaml'
 
 jobs:
-  linux:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
     - name: Check out the repo
       uses: actions/checkout@v7

@@ -98,9 +98,17 @@ class TestImportFallbacks(unittest.TestCase):
             self.assertIsNone(factory_object.termios)
             self.assertIsNone(factory_object.tty)
             self.assertIsNone(factory_object.msvcrt)
+
+    def test_module_reloads_with_fake_modules_on_any_platform(self):
+        fake = mock.Mock()
+        with mock.patch.dict(
+            sys.modules, {"termios": fake, "tty": fake, "msvcrt": fake}
+        ):
+            importlib.reload(factory_object)
+            self.assertIs(factory_object.termios, fake)
+            self.assertIs(factory_object.tty, fake)
+            self.assertIs(factory_object.msvcrt, fake)
         importlib.reload(factory_object)
-        self.assertIsNotNone(factory_object.termios)
-        self.assertIsNotNone(factory_object.tty)
 
 
 if __name__ == "__main__":
