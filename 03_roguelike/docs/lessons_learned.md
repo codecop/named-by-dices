@@ -14,7 +14,7 @@ to prevent it. British English, per repo convention.
 - **`search_replace` with a stale anchor** on `ci-build-action/SKILL.md` failed (`old_str not
   found`) because the file had not been re-read first.
 - **`pkill -f "src.main"` matched the own shell** (pattern appears in the own command line) and
-  killed it — twice.
+  killed it - twice.
 - **Force-push after rebase rejected** with `stale info`: no local remote-tracking ref existed,
   so `--force-with-lease` had nothing to compare against. Fixed with an explicit lease value
   (`--force-with-lease=<branch>:<sha>`).
@@ -23,7 +23,7 @@ to prevent it. British English, per repo convention.
   treated traps as walls (rooms behind traps unreachable); determinism check stripped ANSI before
   splitting frames; message-text assertions were flaky because the message line shows only the
   last event of a turn.
-- **Background game process killed by tool timeouts** (same process group) — restarted with
+- **Background game process killed by tool timeouts** (same process group) - restarted with
   `setsid`.
 - **Fully automated 42-scenario runner hit the 570 s timeout** (long frame timeouts per turn).
   Exploratory parts are now played live, scripted checks stay short.
@@ -62,7 +62,7 @@ All fixed with regression tests (100% coverage kept):
 
 ## 4. Inconsistencies / user-side points
 
-- "One script with two lines" was later changed to "two scripts, not everything in one" — both
+- "One script with two lines" was later changed to "two scripts, not everything in one" - both
   variants were implemented in sequence.
 - requirements.md said "full coverage with docs in docs/"; I initially wired coverage into CI,
   the user wanted it local-only. Clarified afterwards.
@@ -80,7 +80,7 @@ All fixed with regression tests (100% coverage kept):
 - **Naming scan after every increment**, not only at the end: run the `review-dices` AST check
   whenever new identifiers are added (optionally as a CI step).
 - **Always re-read a file before editing it** (avoids stale-anchor `search_replace` failures).
-- **Never `pkill -f` with a literal pattern that appears in the own command line** — build the
+- **Never `pkill -f` with a literal pattern that appears in the own command line** - build the
   pattern at runtime or kill by PID from `pgrep`.
 - **Push rewritten history only with an explicit lease** `--force-with-lease=<branch>:<expected-sha>`.
 - **Runner checklist for UI-driven tests**: quit via the `quit` word in the stdin UI; never
@@ -111,18 +111,18 @@ first commit*, so the error class can never occur silently.
   `test.sh`/CI fails on `Ran 0 tests`; the convention "test methods start with `test_`" is enforced
   by that guard.
 - **A6 runner/UI surprises** -> focus on tests earlier and at domain level: besides logic unit
-  tests with mocks, write game-level tests through the real IO seam from the start — drive
+  tests with mocks, write game-level tests through the real IO seam from the start - drive
   `ManagerIExecutor` with the real stdin reader and scripted commands and assert on the *rendered
   frames* (what is actually visible, message line, UI parity like `Q`/`quit`, odd input). Edge
   focus: empty/EOF/uppercase/long input, UI parity, save/load round trips through the real binary.
   This catches UI/rendering surprises before the manual play-test plan has to find them.
 - **B1-B4 test-coverage gaps, formulated generally** -> unit tests with mocks are not enough;
   add the missing test *kinds* up front:
-  - generation/dungeon code: **property-based tests** — invariants over many seeds and *all*
+  - generation/dungeon code: **property-based tests** - invariants over many seeds and *all*
     depths (e.g. "no artefact above max depth"), not only one positive example per feature;
   - config parsing/generation: **edge configs** (missing monster/item/artefact/trap sections,
     malformed lines) must start or fail with a clear error;
-  - game loop: **loop × renderer integration tests** (a final frame is rendered on game over;
+  - game loop: **loop x renderer integration tests** (a final frame is rendered on game over;
     what the frame actually shows);
   - UI: **parity and odd-input edge tests through the real seam** (every tty command reachable
     via stdin words; empty/EOF/uppercase/long input).
