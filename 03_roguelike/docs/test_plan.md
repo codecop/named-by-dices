@@ -35,13 +35,13 @@ printf 'quit\n' | ./run.sh --ui stdin --seed 5
 
 ## 2. Movement and keyboard quirks
 
-- [x] **T06** All eight movement keys work (`h j k l y u b n`). Steps: on open floor send each key and compare `@` positions. Result: passed — all 8 directions verified cell-by-cell.
+- [x] **T06** All movement keys work (`w x a d` plus diagonals `q e y c`, numpad `7 9 1 3`, arrow keys). Steps: on open floor send each key and compare `@` positions. Result: passed — all 8 directions verified cell-by-cell (arrows via POSIX `ESC [ …` and Windows scan codes `0xE0/0x00 …` are unit-tested in `factory_object_test.py`).
 - [x] **T07** Bumping into a wall. Steps: walk towards a visible `#` and bump. Result: passed (live) — message `A wall.`, position unchanged.
 - [x] **T08** Unknown key. Steps: send `x`. Result: passed — `Unknown key 'x'`, game continues, exit 0.
 - [x] **T09** Empty input line. Steps: send an empty line. Result: passed — the game quits (same as EOF), exit 0. Quirk, documented.
 - [x] **T10** EOF on stdin. Steps: close stdin without any command. Result: passed — game exits 0.
-- [x] **T11** Uppercase and word commands. Steps: send `H` (moves), then the word `QUIT`. Result: passed — `H` moves like `h`; `QUIT` quits like `Q`.
-- [x] **T12** Long and non-ASCII input. Steps: send `hhhh` and `ä`. Result: passed — `hhhh` counts as one `h` move; `ä` gives `Unknown key 'ä'`; no crash.
+- [x] **T11** Uppercase and word commands. Steps: send `H`, then the word `QUIT`. Result: passed (updated for the wadx layout) — a single `H` is an unknown key now (hjkl removed); `QUIT` quits like `Q`.
+- [x] **T12** Long and non-ASCII input. Steps: send `xxxx` and `ä`. Result: passed — `xxxx` counts as one `x` move; `ä` gives `Unknown key 'ä'`; no crash.
 - [x] **T13** Word commands from the stdin UI. Steps: send `help`, `rest`, `down` (while not on stairs). Result: passed — `help` shows the key help, `rest` passes a turn, `down` off stairs gives `No stairs down here.`
 
 ## 3. Combat and monsters
@@ -56,8 +56,8 @@ printf 'quit\n' | ./run.sh --ui stdin --seed 5
 - [x] **T18** Picking up. Steps: walk onto a visible item letter and send `,`. Result: passed — `You pick up N gold.` and `Gold` in the status line increased.
 - [x] **T19** Picking up on an empty floor. Steps: send `,` on empty floor. Result: passed — `Nothing here.`
 - [x] **T20** Inventory. Steps: `i` on a fresh game, then after picking something up. Result: passed — `Inventory is empty.`, later `Inventory: dagger` (live: `Inventory: the Golden Die`).
-- [x] **T21** Wield a weapon. Steps: pick up `)`, then `wield` + `a`. Result: passed — inventory shows `wielding dagger`. Note: wielding a weaker weapon than fists can lower `Atk` (by design).
-- [x] **T22** Wear armour. Steps: pick up `[`, then `wear` + `a`. Result: passed — inventory shows `wearing ...`. Note: in the stdin UI a single `W` is lowercased to `w` (wield); use the word `wear` (added during this plan).
+- [x] **T21** Wield a weapon. Steps: pick up `)`, then `wield` + `a` (key `t`). Result: passed — inventory shows `wielding dagger`. Note: wielding a weaker weapon than fists can lower `Atk` (by design).
+- [x] **T22** Wear armour. Steps: pick up `[`, then `wear` + `a`. Result: passed — inventory shows `wearing ...`. Note: in the stdin UI a single `W` is lowercased to `w` (move up); use the word `wear`.
 - [x] **T23** Quaff a potion. Steps: pick up `!`, then `quaff` + `a`. Result: passed — `You quaff ... +N hp.`
 - [x] **T24** Read a scroll. Steps: pick up `?`, then `read` + `a`. Result: passed — `The dungeon map reveals itself!`
 - [x] **T25** Zap a wand. Steps: pick up `/`, then `zap` + `a` + direction. Result: passed — `Zap which way?`, then bolt hits or fizzles.
@@ -96,6 +96,7 @@ printf 'quit\n' | ./run.sh --ui stdin --seed 5
 
 - [x] **T41** Real terminal UI under a pty. Steps: `--ui tty`, send an arrow key (`\x1b[C`) and `Q`. Result: passed — ANSI frame with hidden/restored cursor (`\x1b[?25l` / `\x1b[?25h`), arrow key moved `@` (71,3) to (72,3), exit code 0.
 - [x] **T42** Bumping into the friendly NPC. Steps: find `H`, walk into it. Result: passed — first bump gives the hint (`The hermit: 'The Golden Die lies below the dragon.'`), second bump heals (`The hermit heals you completely!`); the NPC never attacks.
+- [x] **T43** Frame layout: message log and key table. Steps: play a few turns and inspect the frame. Result: passed — below the map the frame shows the last 3 messages (newest last) and the key-binding table; frame height is fixed (status + map + 3 message lines + 6 table lines).
 
 ## Findings
 

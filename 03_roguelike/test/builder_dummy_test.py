@@ -8,7 +8,7 @@ class TestStory(unittest.TestCase):
         lines = business_abstract()
         text = "\n".join(lines)
         self.assertIn("Golden Die", text)
-        self.assertIn("hjkl", text)
+        self.assertIn("w/x/a/d", text)
 
     def test_every_depth_has_a_story_message(self):
         for depth in range(1, 6):

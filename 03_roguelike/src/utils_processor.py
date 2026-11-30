@@ -12,11 +12,13 @@ PROCESSOR_ABSTRACT = {
     "get": ",",
     "inventory": "i",
     "look": "i",
-    "wield": "w",
+    "wield": "t",
     "wear": "W",
-    "quaff": "q",
+    "quaff": "p",
     "read": "r",
     "zap": "z",
+    "left": "a",
+    "right": "d",
 }
 
 

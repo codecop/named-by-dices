@@ -10,12 +10,29 @@ class TestObjectService(unittest.TestCase):
     def test_plain_key_is_returned(self):
         self.assertEqual(factory_object.object_service(iter(["h"]).__next__), "h")
 
-    def test_arrow_escape_sequence_maps_to_vi_key(self):
-        keys = iter(["\x1b", "[", "A"])
-        self.assertEqual(factory_object.object_service(keys.__next__), "k")
+    def test_arrow_escape_sequence_maps_to_movement_key(self):
+        expected = {"A": "w", "B": "x", "C": "d", "D": "a"}
+        for code, key in expected.items():
+            keys = iter(["\x1b", "[", code])
+            self.assertEqual(factory_object.object_service(keys.__next__), key)
+
+    def test_numpad_escape_sequence_maps_to_diagonal(self):
+        expected = {"G": "q", "I": "e", "O": "y", "Q": "c"}
+        for code, key in expected.items():
+            keys = iter(["\x1b", "O", code])
+            self.assertEqual(factory_object.object_service(keys.__next__), key)
+
+    def test_windows_scan_code_maps_to_movement_key(self):
+        expected = {"H": "w", "P": "x", "K": "a", "M": "d", "G": "q", "I": "e"}
+        for code, key in expected.items():
+            for prefix in ("\xe0", "\x00"):
+                keys = iter([prefix, code])
+                self.assertEqual(factory_object.object_service(keys.__next__), key)
 
     def test_unknown_escape_sequence_returns_empty(self):
         keys = iter(["\x1b", "[", "Z"])
+        self.assertEqual(factory_object.object_service(keys.__next__), "")
+        keys = iter(["\xe0", "Z"])
         self.assertEqual(factory_object.object_service(keys.__next__), "")
 
 

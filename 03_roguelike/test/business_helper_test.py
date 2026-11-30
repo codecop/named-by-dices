@@ -18,7 +18,9 @@ def utils_common():
 
 def object_impl(helper, factory, executor, service="hi", data=False):
     business = SimpleNamespace(**{"data": helper.data, "helper_i": lambda: helper})
-    abstract = SimpleNamespace(**{"service": service, "helper": data, "data": False})
+    abstract = SimpleNamespace(
+        **{"service": service, "helper": data, "data": False, "manager": [service]}
+    )
     return SimpleNamespace(
         **{
             "common": utils_common(),
@@ -48,7 +50,21 @@ class TestFrame(unittest.TestCase):
         self.assertIn("HP", frame)
         self.assertIn("Depth 1/5", frame)
         self.assertIn("hi", frame)
-        self.assertEqual(len(frame.splitlines()), level.executor.default + 2)
+        self.assertIn("key bindings", frame)
+        self.assertEqual(len(frame.splitlines()), level.executor.default + 10)
+
+    def test_frame_shows_last_three_messages_newest_last_and_key_table(self):
+        config = utils_common()
+        level = data_service(config, random.Random(1), 1)
+        player = default_executor(config, level.manager[0].utils_common, random.Random(2))
+        game = processor_dummy(level, player)
+        game.abstract.manager = ["first", "second", "third", "fourth"]
+        frame = utils_default(game).splitlines()
+        self.assertEqual(frame[level.executor.default + 1 : level.executor.default + 4],
+                         ["second", "third", "fourth"])
+        self.assertIn("key bindings", frame[level.executor.default + 5])
+        table = frame[level.executor.default + 4 : level.executor.default + 10]
+        self.assertTrue(all(len(line) == len(table[0]) for line in table))
 
     def test_win_overlay_is_shown_when_won(self):
         config = utils_common()

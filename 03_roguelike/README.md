@@ -4,7 +4,7 @@ Console roguelike in plain Python (3.13) with an ANSI terminal UI. See [requirem
 
 ## Build and test
 
-No third-party runtime dependencies; lint and coverage use pip packages only (`pip install pylint flake8 coverage`).
+No third-party runtime dependencies; the dev requirements (pylint, flake8) live in [requirements.txt](requirements.txt) — `pip install -r requirements.txt` (the CI action installs them the same way); add `coverage` locally for the coverage report.
 
 Two build scripts: [test.sh](test.sh) runs the tests, [run.sh](run.sh) runs the game (the CI action calls both):
 
@@ -29,7 +29,7 @@ Coverage (100%, branch coverage): `coverage run -m unittest discover -s test -t 
 ./run.sh [--seed N]
 ```
 
-Keys: `[H][J][K][L]` or arrow keys (plus `y/u/b/n` diagonals) move and attack, `[.]` rest, `[>]` descend, `[<]` ascend, `[,]` pick up, `[I]` inventory, `[W]` wield weapon, `[Shift-W]` wear armour, `[Q]` quaff potion, `[R]` read scroll, `[Z]` zap wand, `[S]` save game, `[Shift-Q]` quit, `[?]` help.
+Keys (also shown as a table below the message line): `[W][A][D][X]` or arrow keys move and attack, `[Q][E][Y][C]` or numpad `[7][9][1][3]` move diagonally, `[.]` rest, `[>]` descend, `[<]` ascend, `[,]` pick up, `[I]` inventory, `[T]` wield weapon, `[Shift-W]` wear armour, `[P]` quaff potion, `[R]` read scroll, `[Z]` zap wand, `[S]` save game, `[Shift-Q]` quit, `[?]` help.
 
 Story arc: the dragon has stolen the Golden Die. Descend to the deepest level, take the artefact from the dragon's hall and escape via the up stairs on depth 1. If a saved game exists, the start menu offers to load it.
 

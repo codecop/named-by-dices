@@ -36,7 +36,7 @@ class TestMain(unittest.TestCase):
     def test_main_runs_a_piped_game_and_quits_on_eof(self):
         with tempfile.TemporaryDirectory() as tmp:
             impl, manager = self.executor_dummy(
-                ["h", "l", "Q"], os.path.join(tmp, "save.json")
+                ["w", "d", "Q"], os.path.join(tmp, "save.json")
             )
         self.assertEqual(impl, 0)
         self.assertTrue(manager)
@@ -55,7 +55,7 @@ class TestMain(unittest.TestCase):
     def test_main_with_tty_ui_uses_getch(self):
         with tempfile.TemporaryDirectory() as tmp:
             save = os.path.join(tmp, "s.json")
-            getch = mock.Mock(side_effect=["h", "Q", ""])
+            getch = mock.Mock(side_effect=["w", "Q", ""])
             manager = []
             with (
                 mock.patch.object(main, "executor_impl", return_value=getch),

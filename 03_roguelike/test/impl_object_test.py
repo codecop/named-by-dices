@@ -85,7 +85,7 @@ class TestMovement(unittest.TestCase):
 
     def test_move_into_wall_keeps_position(self):
         self.service.factory.data = (0, 0)
-        self.service.helper_executor("l")
+        self.service.helper_executor("d")
         self.assertEqual(self.service.factory.data, (0, 0))
         self.assertEqual(self.service.abstract.service, "A wall.")
 
@@ -93,6 +93,18 @@ class TestMovement(unittest.TestCase):
         key, target = dummy_helper(self.service)
         self.service.helper_executor(key)
         self.assertEqual(self.service.factory.data, target)
+
+    def test_all_movement_keys_are_accepted(self):
+        for key in UTILS_DEFAULT:
+            self.service.abstract.service = ""
+            self.service.helper_executor(key)
+            self.assertNotIn("Unknown key", self.service.abstract.service)
+
+    def test_message_log_keeps_last_three_newest_last(self):
+        for index in range(5):
+            self.service.abstract.service = f"message {index}"
+        self.assertEqual(self.service.abstract.manager, ["message 2", "message 3", "message 4"])
+        self.assertEqual(self.service.abstract.service, "message 4")
 
     def test_attack_kills_monster_and_grants_xp(self):
         key, target = dummy_helper(self.service)
@@ -173,14 +185,14 @@ class TestItems(unittest.TestCase):
         self.service.factory.common.impl_common(
             ObjectDummyService("!", "healing potion", "potion", 6)
         )
-        self.service.helper_executor("q")
+        self.service.helper_executor("p")
         self.assertEqual(len(self.service.factory.common.factory), 0)
         self.assertGreater(self.service.factory.helper, 0)
         self.service.factory.common.impl_common(
             ObjectDummyService("!", "poison", "potion", -4)
         )
         before = self.service.factory.helper
-        self.service.helper_executor("q")
+        self.service.helper_executor("p")
         self.assertEqual(self.service.factory.helper, before - 4)
 
     def test_quaff_with_two_potions_asks_which_one(self):
@@ -192,7 +204,7 @@ class TestItems(unittest.TestCase):
             ObjectDummyService("!", "greater healing potion", "potion", 12)
         )
         game.factory.utils_data(10)
-        game.helper_executor("q")
+        game.helper_executor("p")
         self.assertEqual(len(game.factory.common.factory), 1)
         self.assertEqual(game.factory.common.factory[0].helper, 12)
 
@@ -245,7 +257,7 @@ class TestItems(unittest.TestCase):
         self.assertGreater(self.service.factory.abstract, 0)
 
     def test_zap_wand_consumes_a_charge(self):
-        game, _, _ = object_impl(self.common, 7, ["l"])
+        game, _, _ = object_impl(self.common, 7, ["d"])
         wand = ObjectDummyService("/", "wand of magic missile", "wand", 5, 2)
         game.factory.common.impl_common(wand)
         game.helper_executor("z")
@@ -260,7 +272,7 @@ class TestItems(unittest.TestCase):
         self.assertIn("drained", game.abstract.service)
 
     def test_zap_with_bad_direction_never_minds(self):
-        game, _, _ = object_impl(self.common, 7, ["x"])
+        game, _, _ = object_impl(self.common, 7, ["j"])
         game.factory.common.impl_common(
             ObjectDummyService("/", "wand of magic missile", "wand", 5, 2)
         )
@@ -268,7 +280,7 @@ class TestItems(unittest.TestCase):
         self.assertIn("Never mind", game.abstract.service)
 
     def test_zap_bolt_can_kill_a_monster(self):
-        game, _, _ = object_impl(self.common, 7, ["l", "l", "l", "l", "l"])
+        game, _, _ = object_impl(self.common, 7, ["d", "d", "d", "d", "d"])
         level = game.business.helper_i()
         start = game.factory.data
         level.helper_executor((start[0] + 1, start[1]), ".")
@@ -295,7 +307,7 @@ class TestItems(unittest.TestCase):
         game.factory.common.impl_common(
             ObjectDummyService("!", "greater healing potion", "potion", 12)
         )
-        game.helper_executor("q")
+        game.helper_executor("p")
         self.assertIn("Never mind", game.abstract.service)
         self.assertEqual(len(game.factory.common.factory), 2)
 
@@ -308,7 +320,7 @@ class TestItems(unittest.TestCase):
         self.service.factory.common.impl_common(
             ObjectDummyService(")", "battle axe", "weapon", 3)
         )
-        self.service.helper_executor("w")
+        self.service.helper_executor("t")
         self.assertEqual(self.service.factory.builder_utils(), before + 3)
         before_def = self.service.factory.common_builder()
         self.service.factory.common.impl_common(
@@ -321,8 +333,8 @@ class TestItems(unittest.TestCase):
         self.service.helper_executor("i")
         self.assertIn("Inventory", self.service.abstract.service)
         self.service.helper_executor("?")
-        self.assertIn("hjkl", self.service.abstract.service)
-        self.service.helper_executor("x")
+        self.assertIn("wadx", self.service.abstract.service)
+        self.service.helper_executor("j")
         self.assertIn("Unknown key", self.service.abstract.service)
         self.service.helper_executor("s")
         self.assertEqual(len(self.manager), 1)
@@ -387,7 +399,7 @@ class TestFlow(unittest.TestCase):
         self.assertEqual(self.service.abstract.service, impl_common("death"))
 
     def test_play_loop_renders_and_quits(self):
-        game, written, _ = object_impl(self.common, 7, ["h", "Q"])
+        game, written, _ = object_impl(self.common, 7, ["w", "Q"])
         game.arolla_service()
         self.assertTrue(game.abstract.data)
         self.assertGreaterEqual(len(written), 2)
@@ -410,7 +422,7 @@ class TestFlow(unittest.TestCase):
     def test_to_dict_and_from_dict_round_trip(self):
         config = utils_common()
         game, _, _ = object_impl(config, 7, [])
-        game.helper_executor("h")
+        game.helper_executor("w")
         game.impl_business()
         stream = iter([""] * 5)
         io = ArollaBusinessFactory(stream.__next__, lambda impl: None, lambda service: None)
@@ -424,13 +436,13 @@ class TestEdgeCases(unittest.TestCase):
         self.service, self.factory, self.manager = object_impl(self.common, 7, [])
 
     def test_empty_inventory_commands_report_missing_item(self):
-        pairs = (("q", "potion"), ("r", "scroll"), ("w", "weapon"), ("W", "armour"), ("z", "wand"))
+        pairs = (("p", "potion"), ("r", "scroll"), ("t", "weapon"), ("W", "armour"), ("z", "wand"))
         for key, word in pairs:
             self.service.helper_executor(key)
             self.assertIn(f"No {word}", self.service.abstract.service)
 
     def test_zap_into_wall_with_last_charge_crumbles_wand(self):
-        game, _, _ = object_impl(self.common, 7, ["h"])
+        game, _, _ = object_impl(self.common, 7, ["w"])
         level = game.business.helper_i()
         level.helper_executor((1, 1), ".")
         game.factory.data = (1, 1)
@@ -442,7 +454,7 @@ class TestEdgeCases(unittest.TestCase):
         self.assertNotIn(wand, game.factory.common.factory)
 
     def test_zap_bolt_hits_monster_in_line(self):
-        game, _, _ = object_impl(self.common, 7, ["l"])
+        game, _, _ = object_impl(self.common, 7, ["d"])
         level = game.business.helper_i()
         start = game.factory.data
         level.helper_executor((start[0] + 1, start[1]), ".")

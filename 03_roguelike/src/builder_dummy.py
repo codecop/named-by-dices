@@ -6,9 +6,9 @@ def business_abstract() -> list[str]:
         "and hidden it in the deepest cavern.",
         "Descend, fight, loot, and bring it back to the surface.",
         "",
-        "Keys: hjkl/yubn move, . rest, > descend, < ascend, , pick up,",
-        "i inventory, w wield, W wear, q quaff, r read, z zap,",
-        "s save game, Q quit, ? help",
+        "Keys: w/x/a/d move (arrow keys too), q/e/y/c or numpad 7/9/1/3",
+        "diagonal, . rest, > descend, < ascend, , pick up, i inventory,",
+        "t wield, W wear, p quaff, r read, z zap, s save, Q quit, ? help",
     ]
 
 
@@ -21,6 +21,16 @@ def helper_arolla(data: int) -> str:
         5: "The deepest hall. The Golden Die glitters on its pedestal.",
     }
     return common.get(data, f"Depth {data}.")
+
+
+DUMMY_KEYS = (
+    "+------------------------------------------------------------------+",
+    "| key bindings                                                     |",
+    "| move: [w][x][a][d] or arrows   diag: [q][e][y][c] or [7][9][1][3]|",
+    "| [.] rest  [>][<] stairs  [,] pick up  [i] inventory  [?] help    |",
+    "| [t] wield  [W] wear  [p] quaff  [r] read  [z] zap  [s] save  [Q] |",
+    "+------------------------------------------------------------------+",
+)
 
 
 def impl_common(data: str) -> str:

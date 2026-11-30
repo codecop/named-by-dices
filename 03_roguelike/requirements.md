@@ -24,14 +24,19 @@ With
 | #........#..............................#.......#.....................# |
 | ########################################################################## |
 | The hermit heals you completely!                                           |
+| (last 3 messages, newest last)                                            |
 +----------------------------------------------------------------------------+
-  [hjkl] move  [.] rest  [>] [<] stairs  [,] pick up  [i] inventory  [q] quaff
-  [r] read  [z] zap  [w] wield  [W] wear  [s] save  [Q] quit  [?] help
++------------------------------------------------------------------+
+| key bindings                                                     |
+| move: [w][x][a][d] or arrows   diag: [q][e][y][c] or [7][9][1][3] |
+| [.] rest  [>][<] stairs  [,] pick up  [i] inventory  [?] help    |
+| [t] wield  [W] wear  [p] quaff  [r] read  [z] zap  [s] save  [Q] |
++------------------------------------------------------------------+
 ```
 
 * One frame per key press, screen cleared between frames (ANSI escape codes, cursor hidden).
 * `#` wall, `.` floor, `+` door, `>`/`<` stairs, `^` found trap, `@` player, letters monsters/NPCs, item letters per kind (`)` weapon, `[` armour, `!` potion, `?` scroll, `/` wand, `$` gold, `&` artefact).
-* Status line shows hp, level, xp, attributes, skills, gold, depth and attack/defence bonuses; bottom line shows the last message. Explored but not visible cells are dimmed (fog of war, radius from config).
+* Status line shows hp, level, xp, attributes, skills, gold, depth and attack/defence bonuses; below the map the frame shows the last 3 messages (newest last) and a key-binding table. Explored but not visible cells are dimmed (fog of war, radius from config).
 
 ## Components to build
 
@@ -61,7 +66,7 @@ With
 * full Python setup, gitignore and more etc.
 * Python 3.13
 * plain unit test
-* pip (if needed)
+* pip (if needed): dev requirements in `requirements.txt` (pylint, flake8); the CI action installs them with `pip install -r requirements.txt`
 * no framework for console UI, use ANSI. For getChar use on Windows
 
   ```python

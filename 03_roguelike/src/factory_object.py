@@ -37,11 +37,33 @@ def executor_impl():
     return business_factory
 
 
+UTILS_COMMON = {
+    "[A": "w",
+    "[B": "x",
+    "[C": "d",
+    "[D": "a",
+    "OG": "q",
+    "OI": "e",
+    "OO": "y",
+    "OQ": "c",
+}
+
+UTILS_BUILDER = {
+    "H": "w",
+    "P": "x",
+    "K": "a",
+    "M": "d",
+    "G": "q",
+    "I": "e",
+    "O": "y",
+    "Q": "c",
+}
+
+
 def object_service(helper) -> str:
     data = helper()
     if data == "\x1b":
-        impl = helper()
-        service = helper()
-        common = {"[A": "k", "[B": "j", "[C": "l", "[D": "h"}
-        return common.get(impl + service, "")
+        return UTILS_COMMON.get(helper() + helper(), "")
+    if data in ("\xe0", "\x00"):
+        return UTILS_BUILDER.get(helper(), "")
     return data

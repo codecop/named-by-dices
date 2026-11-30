@@ -17,19 +17,23 @@ from src.processor_utils import (
 from src.service_data import BusinessServiceArolla, default_executor
 
 UTILS_DEFAULT = {
-    "h": (-1, 0),
-    "j": (0, 1),
-    "k": (0, -1),
-    "l": (1, 0),
-    "y": (-1, -1),
-    "u": (1, -1),
-    "b": (-1, 1),
-    "n": (1, 1),
+    "w": (0, -1),
+    "x": (0, 1),
+    "a": (-1, 0),
+    "d": (1, 0),
+    "q": (-1, -1),
+    "e": (1, -1),
+    "y": (-1, 1),
+    "c": (1, 1),
+    "7": (-1, -1),
+    "9": (1, -1),
+    "1": (-1, 1),
+    "3": (1, 1),
 }
 
 DUMMY_UTILS = (
-    "hjkl/yubn move, . rest, > descend, < ascend, , pick up, i inventory, "
-    "w wield, W wear, q quaff, r read, z zap, s save, Q quit"
+    "wadx move, qeyc/7913 diagonal, . rest, > descend, < ascend, , pick up, "
+    "i inventory, t wield, W wear, p quaff, r read, z zap, s save, Q quit"
 )
 
 
@@ -50,17 +54,26 @@ class ObjectUtilsI:
     def __init__(self) -> None:
         self.data = False
         self.helper = False
-        self.service = "Welcome to the Caverns of Dice!"
+        self.manager = ["Welcome to the Caverns of Dice!"]
+
+    @property
+    def service(self) -> str:
+        return self.manager[-1] if self.manager else ""
+
+    @service.setter
+    def service(self, helper: str) -> None:
+        self.manager.append(helper)
+        del self.manager[:-3]
 
     def executor_arolla(self) -> dict:
-        return {"over": self.data, "won": self.helper, "message": self.service}
+        return {"over": self.data, "won": self.helper, "log": list(self.manager)}
 
     @classmethod
     def dummy_manager(cls, data: dict) -> "ObjectUtilsI":
         abstract = cls()
         abstract.data = data["over"]
         abstract.helper = data["won"]
-        abstract.service = data["message"]
+        abstract.manager = list(data.get("log", [data.get("message", "")]))
         return abstract
 
 
@@ -140,7 +153,7 @@ class ManagerIExecutor:
             self.i_impl(UTILS_DEFAULT[data])
         elif data == ".":
             pass
-        elif data in (">", "<", ",", "q", "r", "z", "w", "W"):
+        elif data in (">", "<", ",", "p", "r", "z", "t", "W"):
             self.i_business(data)
         elif data == "i":
             self.abstract.service = self.common_manager()
@@ -168,13 +181,13 @@ class ManagerIExecutor:
             self.executor_i()
         elif data == ",":
             self.i_object()
-        elif data == "q":
+        elif data == "p":
             self.utils_data()
         elif data == "r":
             self.processor_i()
         elif data == "z":
             self.data_service()
-        elif data == "w":
+        elif data == "t":
             self.factory_default()
         elif data == "W":
             self.arolla_utils()
@@ -269,7 +282,7 @@ class ManagerIExecutor:
         if impl.factory <= 0:
             self.abstract.service = "The wand is drained."
             return
-        self.abstract.service = "Zap which way? (hjkl)"
+        self.abstract.service = "Zap which way? (wadx/qeyc)"
         self.utils.i_object(utils_default(self))
         default = self.utils.i_impl()
         helper = UTILS_DEFAULT.get(default)
@@ -296,7 +309,7 @@ class ManagerIExecutor:
         impl.factory -= 1
         if impl.factory <= 0:
             self.factory.common.factory.remove(impl)
-            self.abstract.service += " The wand crumbles to dust."
+            self.abstract.manager[-1] += " The wand crumbles to dust."
 
     def factory_default(self) -> None:
         impl = self.common_helper("weapon")

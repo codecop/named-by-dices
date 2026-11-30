@@ -1,3 +1,5 @@
+from src.builder_dummy import DUMMY_KEYS
+
 UTILS_PROCESSOR = {
     "#": "\x1b[90m#\x1b[0m",
     "+": "\x1b[33m+\x1b[0m",
@@ -70,9 +72,9 @@ def utils_default(impl) -> str:
     helper = impl.business.helper_i()
     manager = [service_dummy(impl)]
     manager.extend(helper_i(helper, impl.factory, impl.executor))
+    log = impl.abstract.manager[-3:]
+    manager.extend((log + ["", "", ""])[:3])
     if impl.abstract.helper:
-        manager.append(impl.abstract.service)
         manager.append("*** YOU WIN ***")
-    else:
-        manager.append(impl.abstract.service)
+    manager.extend(DUMMY_KEYS)
     return "\x1b[2J\x1b[H" + "\n".join(manager)

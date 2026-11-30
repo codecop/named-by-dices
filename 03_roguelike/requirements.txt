@@ -1,0 +1,4 @@
+# dev requirements for the CI lint steps and local linting;
+# install with: pip install -r requirements.txt
+pylint
+flake8
