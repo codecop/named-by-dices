@@ -51,3 +51,8 @@ Co-Authored-By: Mistral Vibe <vibe@mistral.ai>"
 
 - Plain `git push origin main` works everywhere — locally and in the cloud sandbox. In the sandbox the GitHub connector's token is injected automatically via the sandbox proxy, so no manual token handling is needed.
 - Sandbox setup (connector in Mistral Studio + Mistral GitHub App installed on the GitHub account with Contents: write): see [CONNECT-MISTRAL.md](../../../CONNECT-MISTRAL.md).
+
+### Troubleshooting: repo not visible or push fails with 403/404
+
+- A private repo that is not visible via `gh`/API (404) or rejects `git push` (403) is almost always missing from the **Mistral GitHub App installation**: the app is installed with "Only select repositories", and the repo is not in that list.
+- Fix: GitHub -> Settings -> Applications -> Installed GitHub Apps -> MistralAI -> Configure -> Repository access -> add the repo (or switch to "All repositories"). Then reconnect the connector / start a new session so a fresh token is minted. See [CONNECT-MISTRAL.md](../../../CONNECT-MISTRAL.md) step 2.
